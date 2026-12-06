@@ -1,2 +1,3 @@
-# krishnafinance.github.io
-Krishna Agrawal — SEO &amp; performance marketing portfolio
+# Krishna Agrawal — Portfolio
+
+SEO & performance marketing portfolio. Live at https://krishnafinance.github.io
