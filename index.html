@@ -82,9 +82,10 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
   .ph{display:flex;align-items:center;gap:14px}
   .av{flex:none;width:58px;height:58px;border-radius:16px;color:#fff;background:linear-gradient(140deg,#ff4b55,#a3121c);display:grid;place-items:center;font:800 20px Unbounded,sans-serif}
   .ph small{display:block;color:var(--mute);font-size:13px}
-  .ph strong{font:700 17px Unbounded,sans-serif}
+  .ph strong{font:700 clamp(17px,2vw,20px) Unbounded,sans-serif}
   .season{margin-left:auto;font:700 12px Unbounded,sans-serif;padding:7px 11px;border-radius:999px;background:var(--blush);color:var(--red);white-space:nowrap}
-  .xp{margin:22px 0 6px;display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mute)}
+  .xp{margin:22px 0 6px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;font-size:13px;color:var(--mute)}
+  .xp span:last-child{white-space:nowrap}
   .bar{height:10px;border-radius:99px;background:var(--blush);overflow:hidden}
   .bar i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#ff4b55,#ff9a8f);animation:fill 1.6s .3s cubic-bezier(.2,.8,.2,1) forwards}
   @keyframes fill{to{width:var(--w)}}
@@ -97,11 +98,10 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
   </style>
   <div class="card" aria-label="Season 1 player card">
     <div class="ph">
-      <div class="av">KA</div>
-      <div><small>Player</small><strong>Krishna Agrawal</strong></div>
+      <div><strong>Krishna Agrawal</strong></div>
       <span class="season">Season 1 recap</span>
     </div>
-    <div class="xp"><span>Class: SEO + Performance</span><span>Feb 2025 – Jul 2026</span></div>
+    <div class="xp"><span>Class: SEO + Performance Marketing</span><span>Feb 2025 – Jul 2026</span></div>
     <div class="bar"><i style="--w:92%"></i></div>
     <div class="stats">
       <div class="stat"><b>1.38M</b><span>Google search clicks</span></div>
