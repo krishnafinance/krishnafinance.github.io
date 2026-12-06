@@ -400,7 +400,7 @@ const shots=[
  ['llms-txt','llms.txt for AI crawlers','Brand overview and priority URLs']
 ];
 const track=document.getElementById('track');
-track.innerHTML=shots.map(s=>`<figure class="shot"><div class="img"><img src="img/${s[0]}.webp" alt="${s[1]}" loading="lazy"></div><figcaption><b>${s[1]}</b><span>${s[2]}</span></figcaption></figure>`).join('');
+track.innerHTML=shots.map(s=>`<figure class="shot"><div class="img"><img src="img/${s[0]}.webp" alt="${s[1]}" loading="lazy"></div><figcaption><b>${s[1]}</b><span>${s[2]} · tap to enlarge</span></figcaption></figure>`).join('');
 const step=d=>{const f=track.querySelector('.shot');track.scrollBy({left:d*((f?f.offsetWidth:400)+16),behavior:'smooth'})};
 document.getElementById('prev').addEventListener('click',()=>step(-1));
 document.getElementById('next').addEventListener('click',()=>step(1));
@@ -414,6 +414,34 @@ const camps=[
  {ab:'IG',co:'Instagram growth sprint',sub:'Profile visits · 1 day',img:'meta-instagram',t:'73 new followers from a single ₹208 day',d:'A one-day profile-visits campaign on a video post: 2,064 three-second plays and 7,870 views.',big:'6,720',bigl:'people reached',m:[['151','profile visits'],['158','link clicks'],['₹2.86','per follower']]}
 ];
 document.getElementById('camps').innerHTML=camps.map(c=>`<article class="camp"><div><div class="co"><i>${c.ab}</i><div><b>${c.co}</b><span>${c.sub}</span></div></div><h3>${c.t}</h3><p>${c.d}</p><div class="big"><b>${c.big}</b><span>${c.bigl}</span></div><div class="mini">${c.m.map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div></div><figure class="ss"><a href="img/${c.img}.webp" target="_blank" rel="noopener"><img src="img/${c.img}.webp" alt="${c.co} campaign results in Meta Ads Manager"></a><figcaption>Meta Ads Manager · ${c.co} · tap to enlarge</figcaption></figure></article>`).join('');
+}
+</script>
+<style>
+.ss img,.shot .img img{cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:clamp(12px,3vw,40px);background:rgba(20,10,12,.9)}
+.lb.open{display:flex}
+.lbz{max-width:100%;max-height:calc(100vh - 120px);overflow:auto;border-radius:12px;background:#fff;-webkit-overflow-scrolling:touch}
+.lbz img{display:block;max-width:100%;max-height:calc(100vh - 120px);height:auto;cursor:zoom-in}
+.lbz.big img{max-width:none;max-height:none;width:auto;cursor:zoom-out}
+.lb p{margin:0;color:#f3e6e7;font-size:14px;text-align:center;max-width:70ch}
+.lbx{position:absolute;top:14px;right:14px;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:#1d0d10;font-size:26px;line-height:1;cursor:pointer}
+.lbx:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+</style>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged screenshot"><button class="lbx" id="lbx" type="button" aria-label="Close">&times;</button><div class="lbz" id="lbz"><img id="lbi" alt=""></div><p id="lbc"></p></div>
+<script>
+{
+const lb=document.getElementById('lb'),z=document.getElementById('lbz'),im=document.getElementById('lbi'),cap=document.getElementById('lbc');
+let last=null;
+const open=(src,alt)=>{last=document.activeElement;im.src=src;im.alt=alt||'';cap.textContent=(alt||'')+' · tap image to zoom, tap outside to close';z.classList.remove('big');lb.classList.add('open');document.body.style.overflow='hidden';document.getElementById('lbx').focus()};
+const close=()=>{lb.classList.remove('open');document.body.style.overflow='';im.removeAttribute('src');if(last)last.focus()};
+document.addEventListener('click',e=>{
+  const t=e.target.closest('.ss a, .shot .img');
+  if(t&&!lb.contains(t)){const i=t.querySelector('img');if(i){e.preventDefault();open(i.currentSrc||i.src,i.alt)}return}
+  if(!lb.classList.contains('open'))return;
+  if(e.target===im){z.classList.toggle('big');return}
+  if(e.target.closest('#lbx')||!e.target.closest('#lbz'))close();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('open'))close()});
 }
 </script>
 <style>.fab{position:fixed;right:18px;bottom:18px;z-index:20;display:flex;align-items:center;gap:8px;min-height:52px;padding:0 18px 0 14px;border-radius:999px;background:#25d366;color:#fff;font-weight:700;text-decoration:none;box-shadow:0 12px 28px -8px rgba(37,211,102,.6)}.fab svg{width:24px;height:24px}.fab:focus-visible{outline:3px solid var(--ink);outline-offset:3px}@media(max-width:520px){.fab span{display:none}.fab{padding:0 14px}}</style>
