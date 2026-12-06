@@ -114,22 +114,36 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 
 <style>
 .story{background:#fff;border-block:1px solid var(--line)}
-.story .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:start}
-.story p{font-size:18px;line-height:1.65;max-width:62ch}
-.story p+p{margin-top:16px}
-.jr{margin:24px 0 0;max-width:380px;border-radius:22px;overflow:hidden;box-shadow:0 24px 48px -24px rgba(29,13,16,.45);border:1px solid var(--line)}
+.story .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:center}
+.jr{margin:0;border-radius:24px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(29,13,16,.5);border:1px solid var(--line);max-width:440px;justify-self:center;width:100%}
 .jr img{display:block;width:100%;height:auto}
-.story .wrap{align-items:center}
-@media(max-width:800px){.jr{max-width:340px}}
-.story q{display:block;margin-top:24px;font:700 18px Unbounded,sans-serif;quotes:none;color:var(--red)}
-@media(max-width:800px){.story .wrap{grid-template-columns:1fr}}
+.story h2{margin-bottom:20px}
+.story p{font-size:17px;line-height:1.7;max-width:60ch;color:var(--ink)}
+.story p+p{margin-top:14px}
+.story .kicker{color:var(--red);font-size:16px;margin:0 0 12px}
+.story .kicker+h2+p{margin-top:0}
+.story q{display:block;margin-top:22px;padding-left:16px;border-left:4px solid var(--red);font:700 18px/1.4 Unbounded,sans-serif;quotes:none;color:var(--red)}
+.path{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;counter-reset:s}
+.path li{position:relative;background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:14px}
+.path b{display:block;font:800 18px Unbounded,sans-serif;color:var(--red)}
+.path span{display:block;font-size:13.5px;line-height:1.4;color:var(--mute);margin-top:4px}
+@media(max-width:1000px){.path{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){.story .wrap{grid-template-columns:1fr}.jr{max-width:360px}}
 </style>
 <section class="band story" id="about"><div class="wrap">
-  <div class="sl"><h2>The origin story</h2><figure class="jr"><img src="img/journey.webp" alt="From gamer to digital marketer: the journey" width="597" height="800" loading="lazy"></figure></div>
+  <figure class="jr"><img src="img/journey.webp" alt="From gamer to digital marketer: the journey" width="597" height="800" loading="lazy"></figure>
   <div>
-    <p>I started as a gamer, spending hours on strategy, timing and competition, where one small move changes the result. Slowly my curiosity shifted from playing online to understanding how platforms grow, how content reaches people, and how brands get found on Google.</p>
-    <p>At LoansJagat that curiosity turned into real work: SEO, content optimisation, technical fixes, indexing, reporting and organic growth. Today I lead digital growth for education brands at Thynk Success.</p>
+    <p class="kicker">About me</p>
+    <h2>The origin story</h2>
+    <p>I started as a gamer, spending hours on strategy, timing and competition, where one small move changes the result. That curiosity slowly shifted to how platforms grow, how content reaches people and how brands get found on Google.</p>
+    <p>At LoansJagat it turned into real work: SEO, content optimisation, technical fixes, indexing, reporting and organic growth. Today I lead digital growth for education brands at Thynk Success.</p>
     <q>The mission stayed the same: level up every day.</q>
+    <ol class="path">
+      <li><b>2023</b><span>Digital marketing course, DIDM Noida</span></li>
+      <li><b>2024</b><span>First role: intern at onlinestrikers.com</span></li>
+      <li><b>2025</b><span>SEO Executive at LoansJagat</span></li>
+      <li><b>2026</b><span>Digital Growth Manager, Thynk Success</span></li>
+    </ol>
   </div>
 </div></section>
 
